@@ -1,4 +1,29 @@
-# GitHub Repository Bootstrap
+# SolarMarketInsightMesh
+
+**Status: candidate — product readiness is deferred.**
+
+SolarMarketInsightMesh is a proposed solar-energy market-intelligence workspace for tracking demand, project pipelines, installed capacity, pricing, policy, supply-chain, and investment signals. Target geography, primary buyer, and the first decision workflow have not yet been selected or validated.
+
+This repository is a prepared engineering foundation only. It does not collect or license market data, forecast supply/demand/prices, assess project pipelines, or recommend investments. No authoritative source catalogue, update service, forecast benchmark, customer workflow, or production integration is connected.
+
+## Product readiness boundary
+
+Product implementation remains deferred until the project has:
+- A named accountable owner and direct evidence for a distinct buyer/user and validated decision workflow.
+- Explicit target geographies, segments, time horizons, units, and market definitions.
+- An authoritative source inventory with licensing/redistribution rights, provenance, update cadence, revisions, coverage, and quality indicators.
+- Defined data models for installed capacity, projects/pipeline stages, generation/demand, prices, policy, supply chain, and investment signals.
+- Forecast methodology with baselines, uncertainty intervals, backtesting, out-of-sample validation, scenario assumptions, and known limitations.
+- Clear separation between factual market data, modeled estimates, scenarios, and opinion; no unsupported causal claims.
+- Privacy, tenant isolation, access controls, retention/deletion, audit, and secure integration boundaries.
+- Representative source-grounded fixtures, freshness/staleness tests, reconciliation, reproducible benchmarks, and security testing.
+- Evidence of non-overlap with shared analytics, geospatial, optimization, pricing, and financial-reconciliation capabilities, plus an approved distribution/support/naming strategy.
+
+**Naming status:** SolarMarketInsightMesh is provisional and not legally or commercially cleared.
+
+Do not use this repository as investment advice or as a source of guaranteed market forecasts. No data coverage, forecast accuracy, investment outcome, or regulatory interpretation is claimed.
+
+---
 
 [GitHub Repository Bootstrap — repository template for AI agent pending-work recovery](https://mojtaba-arvin.github.io/github-repository-bootstrap/)
 
