@@ -1,131 +1,128 @@
-# Project Positioning and Repository Metadata
+# SolarMarketInsightMesh — Project Positioning and Repository Metadata
 
-This document records the evidence-based product description and public discovery metadata for GitHub Repository Bootstrap. It is intended to keep the README, GitHub repository About section, talks, and release descriptions consistent.
+This document records the proposed product position and cautious public discovery metadata for SolarMarketInsightMesh. Keep it aligned with the [README](../README.md) and [product-readiness decision](PRODUCT-READINESS.md).
 
 ## One-sentence description
 
-GitHub Repository Bootstrap is a GitHub-native foundation for creating and adopting repositories, safely evolving shared engineering standards, and coordinating recoverable agent work through repository-owned state and a single canonical workflow writer.
+SolarMarketInsightMesh is a proposed solar-energy market-intelligence workspace for organizing demand, project-pipeline, installed-capacity, pricing, policy, supply-chain, and investment-related signals with explicit source provenance and uncertainty.
 
-## The problem
+**Maturity:** candidate concept; product implementation and release are deferred. The repository is an engineering foundation, not a functioning market-data or forecasting service.
 
-A repository template is effective at project creation, but it does not by itself solve the ongoing maintenance of shared engineering practices.
+## The problem space
 
-Teams and individual maintainers commonly face three related problems:
+Solar-energy decisions depend on fragmented information: capacity and generation statistics, demand trends, project pipelines, price signals, policy changes, equipment and supply-chain conditions, and project development status. These inputs can differ in definition, geography, time period, publication cadence, and reliability.
 
-1. Repeating the same baseline setup across repositories creates maintenance drift.
-2. Blindly synchronizing template files can overwrite destination-specific work or governance.
-3. Moving all lifecycle decisions into a central service can create operational coupling and a new control-plane dependency.
-4. Agent work is fragile across crashes, lost context, and concurrent runs; external managers and state stores solve this by taking repository ownership away from the destination.
+A useful market-intelligence workspace would need to make sources, revisions, coverage, freshness, units, and uncertainty inspectable. Combining data without those controls can create false precision or misleading comparisons.
 
-Bootstrap addresses shared-baseline maintenance and agent-work recovery while preserving destination ownership and autonomy.
+The primary buyer, target geography, first workflow, and willingness to pay remain unvalidated. The repository does not yet establish a product-market fit hypothesis beyond the broad problem space.
 
-## What the project provides
+## Proposed capability
 
-### Initialize new repositories
+Subject to evidence and an explicit product decision, the workspace may organize:
 
-A new repository can be created from the GitHub template and then initialized through a destination-owned workflow. Initialization is proposed as a pull request and requires destination-side review. GitHub template creation does not copy repository settings, secrets, permissions, or Actions configuration; those remain explicit destination setup and verification tasks.
+- Installed capacity and generation/demand indicators.
+- Solar project pipelines and development-stage signals.
+- Market pricing and supply-chain indicators.
+- Policy and regulatory source tracking.
+- Scenario and investment-related context with clear uncertainty and provenance.
 
-### Adopt existing repositories
+These are proposed information domains, not implemented capabilities or evidence of source coverage.
 
-An existing project does not need to be recreated. Adoption observes a bounded set of relevant paths at an exact destination commit, produces a read-only plan, classifies ownership, and proposes compatible Bootstrap capabilities and a destination manifest through a reviewable pull request. Project-specific files are preserved; ambiguous collisions fail closed.
+## Data and analytical principles
 
-### Update shared capabilities
+Any future implementation should:
 
-Adopters can select an immutable Bootstrap source commit. The updater compares only explicitly `bootstrap-managed` paths, uses recorded content digests to detect local drift, and creates a destination pull request for eligible changes. It does not silently synchronize every repository, delete removed files, overwrite local edits, write directly to the default branch, or merge/enable Auto-merge as part of Apply. After exact PR read-back, the invoking agent may enable Auto-merge separately when all destination-required gates remain enforced.
+- Use authoritative sources with documented ownership, licensing, redistribution rights, provenance, update cadence, revisions, geography, segment, units, and quality indicators.
+- Expose freshness and staleness rather than silently presenting delayed or incomplete data as current.
+- Separate source observations from modeled estimates, scenarios, and opinion.
+- Preserve historical revisions and clearly label changes in source methodology or definitions.
+- Define market and project-stage taxonomies before comparing records across sources.
+- Require baseline comparisons, uncertainty intervals, backtesting, out-of-sample validation, and stated limitations for any forecast.
 
-## Core engineering ideas
-
-- **Ownership-aware updates:** `bootstrap-managed`, `repository-owned`, `owner-managed`, and `externally-managed` paths have distinct authority boundaries.
-- **Immutable provenance:** source revisions and destination base commits are pinned so a plan has a reproducible input state.
-- **Digest-based drift detection:** existing content is compared with recorded and expected digests; unexpected local changes become conflicts.
-- **Preview/apply separation:** planning is read-only; apply is bound to the exact destination base, plan digest, and idempotency key.
-- **Concurrency and retry safety:** stale destination state is rejected; retries reuse only matching work rather than overwriting divergent branches.
-- **Pull-request governance:** destination CI and maintainers retain final acceptance and merge authority.
-- **Read-back verification:** the resulting PR head, changed paths, file modes, and content digests are checked before completion is claimed.
-- **Decoupled components:** Bootstrap owns its public baseline and update contract; Gateway can provide authorized orchestration; the destination owns its application, settings, credentials, and final decisions.
-- **Repository-native recovery:** one dedicated open Issue stores the compact Pending Work index; one destination-owned event workflow is its canonical writer; agents read and resume rather than publish state.
-- **Serialized writer and atomic claims:** GitHub Actions concurrency control serializes snapshot publication; deterministic Issue refs use GitHub's atomic create-ref operation to converge concurrent claims.
-- **Rebuild, do not replay:** each refresh reconstructs the snapshot from current GitHub Issues, PRs, and branches. Partial coverage is explicit and never interpreted as proof of absence.
-- **Fail-closed relationships:** ambiguous or unknown links between Issues, branches, and PRs require inspection; stale/orphaned work is not automatically deleted or overwritten.
+No forecast, market coverage, or causal relationship is currently validated.
 
 ## Intended audience
 
-- Senior and Staff engineers maintaining multiple repositories.
-- Tech leads responsible for consistent engineering practices across projects.
-- Platform and developer-experience engineers building lightweight, GitHub-native paved roads.
-- Teams introducing repository-aware AI coding agents and reusable Agent Skills under explicit governance.
+Candidate users may include solar developers, asset owners, market analysts, energy-sector strategy teams, and organizations evaluating solar project pipelines or market conditions. These are exploratory user groups, not confirmed customers or validated buyers.
 
-The project is especially relevant when maintainers want reusable standards but cannot accept destructive template synchronization or mandatory centralized runtime infrastructure.
+The target geography, market segment, time horizon, and first high-value decision workflow must be selected through direct owner and user evidence.
 
-## Relationship to current engineering trends
+## Financial and decision boundaries
 
-Bootstrap has meaningful overlap with several established areas, but should not be described as a complete product in each category:
+The proposed workspace is for research and decision support through source-grounded market information. It must not be presented as investment advice, a guarantee of market outcomes, or a replacement for independent financial, legal, regulatory, or technical due diligence.
 
-| Area | Relationship | Accurate claim |
-|---|---|---|
-| Platform Engineering | Provides reusable repository capabilities and a lightweight paved-road foundation. | A GitHub-native building block for platform engineering, not a complete Internal Developer Platform. |
-| Golden Paths | Packages repeatable repository conventions, workflows, and engineering guidance. | Supports reusable, adaptable engineering paths without forcing every repository to be identical. |
-| Developer Experience | Reduces repeated setup and makes shared practices discoverable and maintainable. | Improves repository onboarding and baseline maintenance. |
-| GitOps / change governance | Uses versioned inputs, declarative ownership metadata, reviewable pull requests, and verification. | Applies Git-based change-control ideas to shared repository files; it is not a general infrastructure reconciler. |
-| Agentic / AI-assisted engineering | Publishes discoverable Agent Skills and repository guidance with explicit triggers and authority boundaries, plus a repository-local recovery index for in-progress work. | Makes repository workflows more agent-operable and recoverable; it is not an autonomous agent runtime or general-purpose multi-agent scheduler. |
+It does not currently generate investment recommendations, project valuations, expected returns, or guaranteed market forecasts. Any future model output must remain distinguishable from factual source data and human judgment, with uncertainty, assumptions, and limitations disclosed.
 
-Use these connections to explain the engineering context, not as unsupported claims of category leadership or market adoption.
+## What SolarMarketInsightMesh is not
 
-## What Bootstrap is not
+- Not a currently operating market-data collection or update service.
+- Not a verified database of global or regional solar projects.
+- Not a validated supply, demand, or price forecasting engine.
+- Not a source of investment advice or guaranteed investment outcomes.
+- Not an authority on regulatory interpretation or legal compliance.
+- Not a confirmed integration or dependency for any mapped repository.
+- Not a production service with established customer coverage or service levels.
 
-- Not a repository fleet manager, inventory dashboard, or continuous drift-monitoring service.
-- Not an external control plane, hosted state server, external queue, or central database for Pending Work. The writer queue is GitHub Actions concurrency; the state record is a GitHub Issue in the destination repository.
-- Not a transactional event ledger or strongly consistent task database; the recovery index is eventually consistent and explicitly records incomplete coverage.
-- Not a general-purpose repository lifecycle manager.
-- Not a mechanism for forcing every adopter to the same version or automatically rolling out changes.
-- Not a replacement for destination CI, branch protection, code review, or maintainer judgment.
-- Not a complete Internal Developer Platform or autonomous AI-agent runtime.
+## Readiness gates
+
+Implementation remains **DEFER** until all material prerequisites are evidenced:
+
+1. A named accountable owner and a distinct buyer/user with a validated decision workflow.
+2. Target geographies, segments, time horizons, units, and market definitions.
+3. An authoritative, licensed source catalogue with provenance, redistribution rights, freshness, revision history, coverage, and quality metrics.
+4. Defined domain models for capacity, projects, generation/demand, prices, policy, supply chain, and investment-related signals.
+5. Forecast baselines, uncertainty intervals, backtesting, out-of-sample validation, scenario assumptions, and documented limitations.
+6. Clear separation of observations, estimates, scenarios, and opinions, with no unsupported causal inference.
+7. Privacy, tenant isolation, access, retention/deletion, audit, and secure integration controls.
+8. Source-grounded fixtures, freshness/staleness and reconciliation tests, reproducible benchmarks, and security evidence.
+9. Non-overlap analysis, an approved distribution/support model, and naming clearance.
+
+## Deferred decisions
+
+Do not infer the following from the repository name or engineering scaffold:
+
+- Primary geography, market segment, buyer, or first workflow.
+- Authoritative source providers, licensing model, and update service.
+- Canonical definitions for projects, pipeline stages, installed capacity, demand, prices, and policy events.
+- Forecasting methodology, scenario framework, and acceptance thresholds.
+- Product deployment model, commercial model, support obligations, and final brand.
 
 ## Recommended GitHub About metadata
 
 ### Description
 
-Use this concise description in the repository About field:
+Proposed description:
 
-> GitHub-native repository standards and agent work recovery: one repo-local state Issue, one canonical workflow writer, no external state plane.
+> Solar market intelligence concept for organizing capacity, project pipeline, pricing, policy, and supply-chain signals with source provenance and freshness.
+
+This describes the candidate scope only; it must not imply that market data or analysis is already implemented.
 
 ### Website
 
-Do not set a separate Website URL until the project has a dedicated documentation site or maintained demo. The README and architecture documents already provide the canonical project entry points; linking the repository back to itself adds little value.
+Do not set a separate website until a dedicated, maintained SolarMarketInsightMesh documentation site or demo exists.
 
 ### Topics
 
-Recommended initial topics, ordered by relevance:
+Suggested focused topics:
 
-- `github-template`
-- `repository-template`
-- `platform-engineering`
-- `developer-experience`
-- `repository-governance`
-- `engineering-standards`
-- `github-actions`
-- `automation`
-- `agent-skills`
-- `ai-agents`
-- `agent-coordination`
-- `agent-recovery`
+- `solar-energy`
+- `solar-market`
+- `energy-market-intelligence`
+- `renewable-energy`
+- `energy-data`
+- `project-pipeline`
+- `market-research`
 
-Keep the topic set focused. Revisit it when the public feature set changes; do not add unrelated popular topics merely to chase search traffic.
+Revisit topics when verified public capabilities change. Avoid tags that imply operational forecasts, investment advice, or comprehensive data coverage.
 
 ## Public messaging
 
-### Short
+**Short:** A proposed workspace for source-grounded solar market intelligence.
 
-Repository-native engineering standards and recoverable agent work—without an external control plane.
+**Medium:** SolarMarketInsightMesh explores how solar capacity, project pipelines, demand, pricing, policy, and supply-chain signals could be organized with explicit provenance, freshness, and uncertainty.
 
-### Medium
-
-Create and adopt repositories, evolve shared engineering standards safely, and recover agent work from repository-owned state with one canonical writer, serialized refreshes, atomic claims, and fail-closed relationship checks.
-
-### Technical differentiator
-
-Unlike a file-copy template or external agent manager, Bootstrap preserves destination ownership. Its Pending Work index lives in one GitHub Issue, is rebuilt by one destination-owned workflow, and is read—not written—by agents. Serialized refreshes and atomic Git ref claims coordinate concurrent work; ambiguous or incomplete evidence fails closed. The snapshot is eventually consistent, not a transactional event log. The complete writer, refresh, claim, and recovery contract is documented in [Pending Work Recovery and Auto-merge Lifecycle](architecture/pending-work-recovery.md). Separately, versioned template updates use explicit ownership, immutable provenance, drift detection, preview/apply binding, and reviewed pull requests.
+**Technical differentiator to validate:** A consistent, auditable view across heterogeneous solar-market sources may improve research workflows without hiding data gaps or uncertainty. This remains a hypothesis until licensed sources, validated user workflows, and reproducible evidence exist.
 
 ## Evidence required for stronger claims
 
-Before claiming broad adoption, measurable productivity gains, production-grade compatibility across all agent hosts, or complete end-to-end Gateway operation, publish corresponding evidence. Tests establish deterministic behavior for covered cases; live adopter evidence requires authorized destination runs, reviewed pull requests, exact-head verification, and destination read-back.
+Do not claim comprehensive market coverage, forecast accuracy, investment performance, regulatory completeness, customer adoption, or production readiness without corresponding evidence. Data-source documentation, reproducible evaluation, independent validation, and clear uncertainty reporting are prerequisites for stronger public claims.
